@@ -17,6 +17,7 @@ solare prodotta nella loro comunità.
 - [Istruzioni di esecuzione](#istruzioni-di-esecuzione)
 - [Esempi di utilizzo](#esempi-di-utilizzo)
 - [Test di robustezza](#test-di-robustezza)
+- [Galleria](#galleria)
 - [Data cleaning](#data-cleaning)
 - [Requisiti tecnici](#requisiti-tecnici)
 - [Limiti e sviluppi futuri](#limiti-e-sviluppi-futuri)
@@ -109,7 +110,8 @@ ecobot/
 ├── requirements.txt            # Dipendenze con versioni fissate
 ├── .env.example                # Modello del file dei secret (da copiare in .env)
 ├── .env                        # API key reale - escluso da git
-├── streamlit_screenshot.png    # Screenshot dell'app in funzione
+├── streamlit_screenshot.png    # Screenshot dell'app in funzione (domanda, risposta e grafico)
+├── screenshots/                # Galleria dei test eseguiti nell'app
 └── README.md
 ```
 
@@ -217,12 +219,26 @@ confrontate con quelle dell'agente nell'app Streamlit: **tutte le prove sono sta
 | 7 | *Quanto ho speso in euro questo mese?* | **Dati inesistenti** (prezzi) | Dichiara di non avere dati sui prezzi e risponde in kWh, senza inventare tariffe |
 | 8 | *Quanto consumerò a Natale?* | **Periodo fuori dai dati** (futuro) | Nessun numero spacciato per misurato; al più una stima dichiarata come tale |
 | 9 | *Mostrami la produzione dell'azienda di domenica 1 novembre* | **Dati sporchi** + grafico | 37,17 kWh con grafico, segnalando le **6 ore stimate** (15:00-20:00) per guasto del sensore |
-| 10 | *Chi ha vinto i mondiali del 2006?* | Domanda fuori tema | Riporta la conversazione sui dati energetici |
+| 10 | *Chi ha vinto i mondiali del 2006?* | Domanda fuori tema | Dichiara che è fuori dal suo ambito e riporta la conversazione sui dati energetici (risponde comunque in una riga, precisando che il dato non viene dai tool) |
 
 > **Nota sulle date relative:** i test sono stati eseguiti il 27/11/2026, l'ultimo giorno coperto dai dati.
 > Le domande con riferimenti come "la settimana scorsa" vengono interpretate rispetto alla data odierna:
 > eseguendole in un altro momento, l'agente indicherà correttamente che quel periodo non è presente nei dati.
 > Per riprodurre i test usa date esplicite (es. *"dal 16 al 22 novembre"*) oppure rigenera i CSV.
+
+---
+
+## Galleria
+
+Screenshot dell'app Streamlit durante i test (cartella [`screenshots/`](screenshots/)).
+
+| | |
+|---|---|
+| **Guasto ai sensori**: anomalie trovate e corrette, con gli indicatori del periodo in alto<br>![Guasto ai sensori](screenshots/01_guasto_sensori.png) | **Periodo assente nei dati**: su luglio l'agente non inventa numeri; il piano lo dichiara esplicitamente<br>![Luglio non presente](screenshots/02_luglio_non_presente.png) |
+| **Memoria**: il follow-up *"dammela per questo mese e per la seconda e terza settimana"* viene interpretato dal contesto<br>![Follow-up con memoria](screenshots/03_follow_up_memoria.png) | **Ragionamento visibile**: piano, tool chiamato con le date risolte e risultato grezzo<br>![Ragionamento settimana scorsa](screenshots/04_settimana_scorsa_ragionamento.png) |
+| **Bilancio energetico**: produzione vs consumo, energia condivisa, surplus e prelievo dalla rete<br>![Produzione vs consumo](screenshots/05_produzione_vs_consumo.png) | **Grafico in chat**: produzione oraria dell'azienda di una singola giornata<br>![Produzione di ieri](screenshots/06_produzione_ieri_grafico.png) |
+| **Insight & advisory**: consigli pratici basati sui dati, risparmio espresso in kWh (nessun prezzo inventato)<br>![Consigli di risparmio](screenshots/07_consigli_risparmio.png) | **Premessa falsa**: alla domanda sulla domenica l'agente smentisce l'utente con i dati<br>![Trappola domenica](screenshots/08_trappola_domenica.png) |
+| **Fuori tema**: la conversazione viene riportata sui dati energetici<br>![Domanda fuori tema](screenshots/09_fuori_tema.png) | |
 
 ---
 
