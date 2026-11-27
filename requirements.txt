@@ -1,0 +1,24 @@
+# Dipendenze di runtime di EcoBot (notebook + app Streamlit)
+# Versioni fissate per garantire un ambiente riproducibile.
+
+# Analisi dati e grafici
+pandas==3.1.1
+numpy==2.5.5
+matplotlib==3.11.2
+
+# Agente AI (LangChain + Claude di Anthropic)
+langchain==1.5.2
+langchain-anthropic==1.7.13
+langgraph==1.2.24
+
+# Gestione sicura delle credenziali (.env)
+python-dotenv==1.2.4
+
+# Interfaccia web
+streamlit==1.67.0
+
+# Kernel Jupyter per eseguire agent.ipynb in VS Code
+ipykernel==7.4.0
+
+# Opzionale: per usare un modello OpenAI al posto di Claude (LLM_MODEL=openai:..., OPENAI_API_KEY nel .env)
+# langchain-openai==1.8.5

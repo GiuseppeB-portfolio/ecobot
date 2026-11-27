@@ -1,0 +1,22 @@
+# Secret: la chiave API non deve mai finire su GitHub
+.env
+
+# Ambiente virtuale Python
+.venv/
+venv/
+
+# Cache Python e Jupyter
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Grafici generati a runtime dall'agente
+charts/
+
+# Streamlit (configurazioni locali con possibili secret)
+.streamlit/secrets.toml
+
+# File di sistema e IDE
+.DS_Store
+Thumbs.db
+.vscode/
